@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BANDA CRISTO CONDUZ - REPERTÓRIO DE ENSAIO</title>
+    <!-- Carregamento do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter para máxima legibilidade -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        banda: {
+                            azul: '#0B3B8C',      // Azul Marinho / Royal Profundo
+                            azulClaro: '#1D4ED8', // Azul Royal Vibrante
+                            fundo: '#F8FAFC',     // Branco Gelo Limpo
+                            tom: '#DC2626',       // Vermelho Vibrante para o Tom
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Forçar letras maiúsculas em absolutamente toda a interface */
+        * {
+            text-transform: uppercase !important;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFFFFF;
+            color: #0B3B8C;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Estilo customizado para inputs terem alto contraste e leitura rápida */
+        input::placeholder {
+            color: #94A3B8;
+            font-weight: 700;
+        }
+
+        /* Animação suave para entrada de itens */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .item-animado {
+            animation: slideIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white selection:bg-blue-200 pb-36">
+
+    <!-- CABEÇALHO FIXO NO TOPO -->
+    <header class="bg-banda-azul text-white shadow-md sticky top-0 z-30 border-b-4 border-blue-500">
+        <div class="max-w-3xl mx-auto px-3 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <!-- Ícone Musical SVG -->
+                <div class="bg-white text-banda-azul p-2 rounded-xl shadow-sm shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-black tracking-wide leading-tight">
+                        BANDA CRISTO CONDUZ
+                    </h1>
+                    <p class="text-[11px] sm:text-xs font-extrabold text-blue-200 tracking-wider">
+                        REPERTÓRIO DE ENSAIO
+                    </p>
+                </div>
+            </div>
+
+            <!-- Botão Limpar Tudo -->
+            <button id="btn-limpar-tudo" onclick="abrirModalLimpar()" class="bg-blue-900 hover:bg-red-600 active:bg-red-700 text-white text-xs font-extrabold px-3 py-2 rounded-xl border border-blue-400/40 transition-colors flex items-center gap-1 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span>LIMPAR</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-2.5 sm:px-4 pt-3">
+
+        <!-- FORMULÁRIO DE ADIÇÃO EM LINHA ÚNICA (GRID LADO A LADO) -->
+        <section class="bg-blue-50/90 border-2 border-banda-azul rounded-2xl p-2.5 sm:p-3.5 shadow-sm mb-4">
+            <form id="form-musica" onsubmit="adicionarMusica(event)" class="grid grid-cols-12 gap-1.5 sm:gap-2.5 items-end">
+                
+                <!-- CAMPO 1: CANTOR -->
+                <div class="col-span-4 sm:col-span-4">
+                    <label for="input-cantor" class="block text-[11px] sm:text-xs font-black text-banda-azul mb-1 pl-1">
+                        CANTOR
+                    </label>
+                    <input 
+                        type="text" 
+                        id="input-cantor" 
+                        placeholder="NOME" 
+                        required
+                        autocomplete="off"
+                        class="w-full h-12 px-2.5 bg-white border-2 border-blue-300 focus:border-banda-azul focus:outline-none rounded-xl text-sm sm:text-base font-extrabold text-banda-azul shadow-inner"
+                    >
+                </div>
+
+                <!-- CAMPO 2: MÚSICA -->
+                <div class="col-span-5 sm:col-span-5">
+                    <label for="input-musica" class="block text-[11px] sm:text-xs font-black text-banda-azul mb-1 pl-1">
+                        MÚSICA
+                    </label>
+                    <input 
+                        type="text" 
+                        id="input-musica" 
+                        placeholder="NOME DA MÚSICA" 
+                        required
+                        autocomplete="off"
+                        class="w-full h-12 px-2.5 bg-white border-2 border-blue-300 focus:border-banda-azul focus:outline-none rounded-xl text-sm sm:text-base font-extrabold text-banda-azul shadow-inner"
+                    >
+                </div>
+
+                <!-- CAMPO 3: TOM (TEXTO EM VERMELHO) -->
+                <div class="col-span-3 sm:col-span-3 flex gap-1.5">
+                    <div class="flex-1">
+                        <label for="input-tom" class="block text-[11px] sm:text-xs font-black text-banda-tom mb-1 text-center">
+                            TOM
+                        </label>
+                        <input 
+                            type="text" 
+                            id="input-tom" 
+                            list="lista-tons"
+                            placeholder="G" 
+                            maxlength="6"
+                            required
+                            autocomplete="off"
+                            class="w-full h-12 px-1 bg-white border-2 border-red-300 focus:border-banda-tom focus:outline-none rounded-xl text-base sm:text-lg font-black text-banda-tom text-center shadow-inner"
+                        >
+                        <!-- Sugestões rápidas de tons musicais -->
+                        <datalist id="lista-tons">
+                            <option value="C"></option>
+                            <option value="Cm"></option>
+                            <option value="C#"></option>
+                            <option value="C#m"></option>
+                            <option value="D"></option>
+                            <option value="Dm"></option>
+                            <option value="Eb"></option>
+                            <option value="E"></option>
+                            <option value="Em"></option>
+                            <option value="F"></option>
+                            <option value="Fm"></option>
+                            <option value="F#"></option>
+                            <option value="F#m"></option>
+                            <option value="G"></option>
+                            <option value="Gm"></option>
+                            <option value="Ab"></option>
+                            <option value="A"></option>
+                            <option value="Am"></option>
+                            <option value="Bb"></option>
+                            <option value="Bbm"></option>
+                            <option value="B"></option>
+                            <option value="Bm"></option>
+                        </datalist>
+                    </div>
+                </div>
+
+                <!-- BOTÃO ADICIONAR LARGURA TOTAL ABAIXO DOS CAMPOS PARA TOQUE FÁCIL NO CELULAR -->
+                <div class="col-span-12 mt-1">
+                    <button 
+                        type="submit" 
+                        class="w-full h-12 bg-banda-azul hover:bg-banda-azulClaro active:scale-[0.99] text-white font-black text-base tracking-wider rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>ADICIONAR MÚSICA</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- CABEÇALHO DA LISTA (COLUNAS IDENTIFICADAS) -->
+        <div class="flex items-center justify-between px-2 mb-2">
+            <h2 class="text-xs sm:text-sm font-black text-banda-azul tracking-wider">
+                MÚSICAS DO ENSAIO (<span id="contador-musicas">0</span>)
+            </h2>
+            <span class="text-[11px] font-extrabold text-slate-500">
+                CANTOR • MÚSICA • <span class="text-banda-tom">TOM</span>
+            </span>
+        </div>
+
+        <!-- LISTA DE REPERTÓRIO -->
+        <div id="lista-repertorio" class="space-y-2.5">
+            <!-- Os itens serão inseridos dinamicamente aqui via JavaScript -->
+        </div>
+
+        <!-- ESTADO VAZIO (QUANDO NÃO HÁ MÚSICAS) -->
+        <div id="estado-vazio" class="hidden text-center py-10 px-4 border-2 border-dashed border-blue-200 rounded-2xl bg-blue-50/30 mt-2">
+            <p class="text-base font-black text-banda-azul mb-1">NENHUMA MÚSICA ADICIONADA</p>
+            <p class="text-xs font-bold text-slate-500">PREENCHA O CANTOR, A MÚSICA E O TOM ACIMA PARA MONTAR O ENSAIO.</p>
+        </div>
+
+    </main>
+
+    <!-- BARRA INFERIOR FIXA DE COMPARTILHAMENTO -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-white border-t-2 border-blue-200 shadow-[0_-4px_12px_rgba(11,59,140,0.1)] z-30 p-2.5 sm:p-3">
+        <div class="max-w-3xl mx-auto grid grid-cols-12 gap-2">
+            <!-- BOTÃO COPIAR RESUMO -->
+            <button 
+                onclick="copiarResumo()" 
+                class="col-span-5 h-13 py-3 px-2 bg-white hover:bg-blue-50 active:bg-blue-100 text-banda-azul border-2 border-banda-azul font-black text-xs sm:text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+                <span>COPIAR RESUMO</span>
+            </button>
+
+            <!-- BOTÃO ENVIAR WHATSAPP / COMPARTILHAR -->
+            <button 
+                onclick="enviarWhatsApp()" 
+                class="col-span-7 h-13 py-3 px-3 bg-banda-azul hover:bg-banda-azulClaro active:scale-[0.99] text-white font-black text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                </svg>
+                <span>ENVIAR RESUMO (WHATSAPP)</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- NOTIFICAÇÃO FLUTUANTE (TOAST) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-banda-azul text-white border-2 border-white px-5 py-3 rounded-2xl shadow-xl font-black text-sm tracking-wider z-50 transition-all duration-300 opacity-0 pointer-events-none">
+        MENSAGEM AQUI
+    </div>
+
+    <!-- MODAL DE CONFIRMAÇÃO PARA LIMPAR LISTA (SUBSTITUI CONFIRM NATIVO) -->
+    <div id="modal-limpar" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white border-4 border-banda-azul rounded-2xl max-w-sm w-full p-5 shadow-2xl text-center">
+            <div class="w-12 h-12 bg-red-100 text-banda-tom rounded-full flex items-center justify-center mx-auto mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-black text-banda-azul mb-1">LIMPAR TODO O REPERTÓRIO?</h3>
+            <p class="text-xs font-bold text-slate-600 mb-5">TODAS AS MÚSICAS DA LISTA ATUAL SERÃO APAGADAS.</p>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="fecharModalLimpar()" class="py-3 bg-slate-100 hover:bg-slate-200 text-banda-azul font-black text-sm rounded-xl">
+                    CANCELAR
+                </button>
+                <button onclick="confirmarLimparTudo()" class="py-3 bg-banda-tom hover:bg-red-700 text-white font-black text-sm rounded-xl shadow-md">
+                    SIM, LIMPAR
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÁREA OCULTA AUXILIAR PARA CÓPIA DE TEXTO -->
+    <textarea id="area-copia-oculta" class="fixed -left-[9999px] top-0" aria-hidden="true"></textarea>
+
+    <script>
+        // Chave para armazenamento automático no navegador
+        const STORAGE_KEY = 'banda_cristo_conduz_repertorio_v1';
+
+        // Estado inicial da lista de músicas
+        let repertorio = [];
+
+        // Inicialização ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarRepertorio();
+            renderizarLista();
+        });
+
+        // Carrega os dados salvos no localStorage
+        function carregarRepertorio() {
+            try {
+                const dadosSalvos = localStorage.getItem(STORAGE_KEY);
+                if (dadosSalvos) {
+                    repertorio = JSON.parse(dadosSalvos);
+                }
+            } catch (erro) {
+                console.error('ERRO AO CARREGAR DADOS:', erro);
+                repertorio = [];
+            }
+        }
+
+        // Salva os dados automaticamente no localStorage
+        function salvarRepertorio() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(repertorio));
+            } catch (erro) {
+                console.error('ERRO AO SALVAR DADOS:', erro);
+            }
+        }
+
+        // Adiciona uma nova música ao repertório
+        function adicionarMusica(event) {
+            event.preventDefault();
+
+            const inputCantor = document.getElementById('input-cantor');
+            const inputMusica = document.getElementById('input-musica');
+            const inputTom = document.getElementById('input-tom');
+
+            const cantor = inputCantor.value.trim().toUpperCase();
+            const musica = inputMusica.value.trim().toUpperCase();
+            const tom = inputTom.value.trim().toUpperCase();
+
+            if (!cantor || !musica || !tom) {
+                mostrarToast('PREENCHA TODOS OS CAMPOS!');
+                return;
+            }
+
+            const novoItem = {
+                id: Date.now().toString(),
+                cantor: cantor,
+                musica: musica,
+                tom: tom
+            };
+
+            repertorio.push(novoItem);
+            salvarRepertorio();
+            renderizarLista();
+
+            // Limpa apenas música e tom, mantendo ou facilitando o próximo cadastro
+            inputMusica.value = '';
+            inputTom.value = '';
+            inputMusica.focus();
+
+            mostrarToast('MÚSICA ADICIONADA!');
+        }
+
+        // Renderiza todos os cards da lista na tela
+        function renderizarLista() {
+            const container = document.getElementById('lista-repertorio');
+            const estadoVazio = document.getElementById('estado-vazio');
+            const contador = document.getElementById('contador-musicas');
+
+            contador.textContent = repertorio.length;
+            container.innerHTML = '';
+
+            if (repertorio.length === 0) {
+                estadoVazio.classList.remove('hidden');
+                return;
+            }
+
+            estadoVazio.classList.add('hidden');
+
+            repertorio.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'item-animado bg-white border-2 border-blue-200 hover:border-banda-azul rounded-2xl p-2.5 sm:p-3 shadow-sm flex items-center justify-between gap-2';
+
+                card.innerHTML = `
+                    <!-- NÚMERO E INFORMAÇÕES LADO A LADO -->
+                    <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+                        <!-- Número de Ordem -->
+                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-banda-azul text-white font-black text-xs sm:text-sm flex items-center justify-center shrink-0">
+                            ${index + 1}
+                        </span>
+
+                        <!-- Grid Lado a Lado: CANTOR | MÚSICA -->
+                        <div class="grid grid-cols-12 gap-1.5 sm:gap-2 flex-1 items-center min-w-0">
+                            <!-- CANTOR -->
+                            <div class="col-span-5 sm:col-span-4 pr-1 border-r border-blue-100">
+                                <span class="block text-[10px] font-bold text-slate-400 leading-none mb-0.5">CANTOR</span>
+                                <p class="text-xs sm:text-sm font-black text-banda-azul truncate" title="${item.cantor}">
+                                    ${escaparHTML(item.cantor)}
+                                </p>
+                            </div>
+
+                            <!-- MÚSICA -->
+                            <div class="col-span-7 sm:col-span-8 pl-1">
+                                <span class="block text-[10px] font-bold text-slate-400 leading-none mb-0.5">MÚSICA</span>
+                                <p class="text-sm sm:text-base font-black text-slate-900 leading-tight break-words">
+                                    ${escaparHTML(item.musica)}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOM EM DESTAQUE VERMELHO + CONTROLES -->
+                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <!-- BADGE DO TOM EM VERMELHO VIBRANTE -->
+                        <div class="bg-red-50 border-2 border-red-200 rounded-xl px-2.5 py-1.5 min-w-[46px] sm:min-w-[54px] text-center">
+                            <span class="block text-[9px] font-black text-red-400 leading-none">TOM</span>
+                            <span class="text-base sm:text-lg font-black text-banda-tom leading-tight">
+                                ${escaparHTML(item.tom)}
+                            </span>
+                        </div>
+
+                        <!-- BOTÕES REORDENAR (SUBIR / DESCER) -->
+                        <div class="flex flex-col gap-1">
+                            <button 
+                                onclick="moverItem(${index}, -1)" 
+                                ${index === 0 ? 'disabled' : ''}
+                                aria-label="SUBIR MÚSICA"
+                                class="p-1.5 rounded-lg bg-blue-50 text-banda-azul hover:bg-banda-azul hover:text-white disabled:opacity-25 disabled:pointer-events-none transition-colors"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                                </svg>
+                            </button>
+                            <button 
+                                onclick="moverItem(${index}, 1)" 
+                                ${index === repertorio.length - 1 ? 'disabled' : ''}
+                                aria-label="DESCER MÚSICA"
+                                class="p-1.5 rounded-lg bg-blue-50 text-banda-azul hover:bg-banda-azul hover:text-white disabled:opacity-25 disabled:pointer-events-none transition-colors"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- BOTÃO EXCLUIR ITEM -->
+                        <button 
+                            onclick="removerMusica('${item.id}')" 
+                            aria-label="EXCLUIR MÚSICA"
+                            class="p-2 rounded-xl bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-banda-tom transition-colors"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // Move a música para cima (-1) ou para baixo (+1)
+        function moverItem(indiceAtual, direcao) {
+            const novoIndice = indiceAtual + direcao;
+            if (novoIndice < 0 || novoIndice >= repertorio.length) return;
+
+            const temp = repertorio[indiceAtual];
+            repertorio[indiceAtual] = repertorio[novoIndice];
+            repertorio[novoIndice] = temp;
+
+            salvarRepertorio();
+            renderizarLista();
+        }
+
+        // Remove uma música específica
+        function removerMusica(id) {
+            repertorio = repertorio.filter(item => item.id !== id);
+            salvarRepertorio();
+            renderizarLista();
+            mostrarToast('MÚSICA REMOVIDA');
+        }
+
+        // Controles do Modal de Limpeza Total
+        function abrirModalLimpar() {
+            if (repertorio.length === 0) {
+                mostrarToast('A LISTA JÁ ESTÁ VAZIA!');
+                return;
+            }
+            const modal = document.getElementById('modal-limpar');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function fecharModalLimpar() {
+            const modal = document.getElementById('modal-limpar');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmarLimparTudo() {
+            repertorio = [];
+            salvarRepertorio();
+            renderizarLista();
+            fecharModalLimpar();
+            mostrarToast('REPERTÓRIO LIMPO!');
+        }
+
+        // Gera o texto formatado em MAIÚSCULAS para compartilhar com a banda
+        function gerarTextoResumo() {
+            const dataAtual = new Date().toLocaleDateString('pt-BR');
+            let texto = `*REPERTÓRIO - BANDA CRISTO CONDUZ*\n`;
+            texto += `DATA: ${dataAtual}\n\n`;
+
+            repertorio.forEach((item, index) => {
+                texto += `${index + 1}. ${item.cantor.toUpperCase()} - ${item.musica.toUpperCase()} (TOM: ${item.tom.toUpperCase()})\n`;
+            });
+
+            return texto.trim();
+        }
+
+        // Copia o resumo para a área de transferência
+        function copiarResumo() {
+            if (repertorio.length === 0) {
+                mostrarToast('ADICIONE MÚSICAS PRIMEIRO!');
+                return;
+            }
+
+            const textoResumo = gerarTextoResumo();
+            const areaOculta = document.getElementById('area-copia-oculta');
+            areaOculta.value = textoResumo;
+            areaOculta.select();
+            areaOculta.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                mostrarToast('COPIADO! PRONTO PARA COLAR');
+            } catch (err) {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(textoResumo).then(() => {
+                        mostrarToast('COPIADO! PRONTO PARA COLAR');
+                    });
+                } else {
+                    mostrarToast('NÃO FOI POSSÍVEL COPIAR');
+                }
+            }
+        }
+
+        // Envia diretamente para o WhatsApp ou abre o compartilhamento nativo do celular
+        function enviarWhatsApp() {
+            if (repertorio.length === 0) {
+                mostrarToast('ADICIONE MÚSICAS PRIMEIRO!');
+                return;
+            }
+
+            const textoResumo = gerarTextoResumo();
+            const textoCodificado = encodeURIComponent(textoResumo);
+            const urlWhatsApp = `https://api.whatsapp.com/send?text=${textoCodificado}`;
+
+            // Abre diretamente no WhatsApp (funciona tanto em Android/iOS quanto WhatsApp Web)
+            window.open(urlWhatsApp, '_blank');
+        }
+
+        // Exibe aviso visual rápido na tela
+        let timeoutToast;
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toast');
+            toast.textContent = mensagem.toUpperCase();
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+
+            clearTimeout(timeoutToast);
+            timeoutToast = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        // Segurança contra caracteres especiais no HTML
+        function escaparHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
